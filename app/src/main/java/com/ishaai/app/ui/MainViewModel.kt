@@ -99,7 +99,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         status("Stopped — pending actions cancelled")
     }
 
-    fun handle(input: String, model: String = "gemini-2.5-flash") {
+    fun handle(input: String, model: String = "gemini-3.5-flash-lite") {
         val prompt = input.trim()
         if (prompt.isEmpty()) return
         log("You: $prompt")
