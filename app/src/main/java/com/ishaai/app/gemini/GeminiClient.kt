@@ -34,7 +34,11 @@ Never press send, pay, delete or post. Do not say a step succeeded; say what you
                 c.setRequestProperty("Content-Type", "application/json")
                 c.setRequestProperty("x-goog-api-key", key)
                 c.outputStream.use { it.write(body.toString().toByteArray()) }
-                if (c.responseCode != 200) error("Gemini error ${c.responseCode}. Check the API key and model name.")
+                if (c.responseCode != 200) {
+    val errorBody = c.errorStream?.bufferedReader()?.use { it.readText() }
+        ?: "No error details received"
+    error("Gemini error ${c.responseCode}: $errorBody")
+                }
                 val parts = JSONObject(c.inputStream.bufferedReader().readText())
                     .getJSONArray("candidates").getJSONObject(0).getJSONObject("content").getJSONArray("parts")
                 val raw = (0 until parts.length()).map { parts.getJSONObject(it) }
