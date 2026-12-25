@@ -1,0 +1,7 @@
+
+gradle-8.9/
+gradle-8.9-bin.zip
+.gradle/
+**/build/
+build-error.txt
+local.properties
